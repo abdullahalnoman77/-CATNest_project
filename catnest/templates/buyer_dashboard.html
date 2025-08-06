@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Available Cats</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="form-container">
+<h2>Available Cats</h2>
+{% for cat in cats %}
+  <div class="cat-card">
+    <img src="{{ url_for('static', filename='uploads/' + cat.photo) }}" alt="Cat Photo" width="200">
+    <p>Age: {{ cat.age }}</p>
+    <p>Gender: {{ cat.gender }}</p>
+    <p>Price: ${{ cat.price }}</p>
+    <hr>
+  </div>
+{% endfor %}
+</div>
+</body></html>
